@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>单词 +1 · 拍照做词卡</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<main>
+<section id="home">
+<header><strong><svg class="logo" viewBox="0 0 40 40"><path fill="#2751ee" d="M3 10Q3 3 10 3H30Q37 3 37 10V24L24 37H10Q3 37 3 30Z"/><path fill="#ffce3f" d="M24 37V30Q24 24 30 24H37Z"/><path d="M11 13v4m11-4v4m-10 5q5 5 9 0" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>单词<span>+1</span></strong><button id="book" class="small" data-i="book">单词本</button></header>
+<div class="stage">
+<div class="meta"><b id="idnum"></b><button id="focus" hidden>选主体</button><button id="touchup" data-i="cut">修边</button></div>
+<div class="hero">
+<svg class="spark" viewBox="0 0 60 66"><path d="M28 1Q33 27 55 29Q34 32 28 60Q22 33 1 29Q23 24 28 1" fill="#ffbe1b"/><path d="M50 44Q52 53 60 54Q52 56 50 66Q48 56 40 54Q48 52 50 44" fill="#fff"/></svg>
+<svg class="rays" viewBox="0 0 60 60"><path d="M9 25L22 7M21 35L48 19M26 46L47 45" stroke="#305cf6" stroke-width="6.5" stroke-linecap="round"/></svg>
+<button id="picture" aria-label="查看原图"></button>
+</div>
+<div class="title"><button id="sound" aria-label="朗读" data-i="sound"></button><button id="english"></button></div>
+<button id="chinese"></button>
+<button id="sentence"></button>
+<button id="alternatives" hidden>换个识别结果 ›</button>
+<div class="tools"><button id="edit" data-i="pen">编辑</button><button id="keep" data-i="star">收藏</button><button id="preview" data-i="print">打印预览</button></div>
+</div>
+<div class="actions"><button id="gallery" data-i="photo">相册</button><button class="primary" id="take" data-i="camera">拍照做卡</button><button id="samples" data-i="game">样卡</button></div>
+</section>
+<section id="objects" hidden>
+<header><button class="back" data-i="left" aria-label="返回"></button><strong>选主体</strong><button id="turn" class="small">重选</button></header>
+<p>点选图中的物品，或用手指拖出一个框。</p>
+<div class="draw"><canvas id="targets"></canvas></div>
+<div id="list"></div>
+<div id="cutModes"><button id="quality" class="small">精细模式</button><button id="apple" class="small">用 Mac 抠图</button></div>
+<button id="again" class="primary">重新抠图</button>
+</section>
+<section id="printPage" hidden>
+<header><button class="back" data-i="left" aria-label="返回"></button><strong>打印预览</strong><button id="paper" class="small">58 mm</button></header>
+<div class="paperbg"><div id="roll"></div></div>
+<div class="printtools">
+<div class="row"><div id="modes"><button data-mode="dots">网点</button><button data-mode="line">线稿</button><button data-mode="photo">照片</button></div><button class="small" id="dark">标准</button></div>
+<div class="caption" id="device"></div>
+<button class="primary" id="send" data-i="print">打印一张</button>
+</div>
+</section>
+<section id="library" hidden>
+<header><button class="back" data-i="left" aria-label="返回"></button><strong>我的单词本</strong><b id="total"></b></header>
+<div id="cards" class="scroll"></div>
+</section>
+<section id="fix" hidden>
+<header><button class="back" data-i="left" aria-label="返回"></button><strong id="fixTitle">修整贴纸</strong><button id="fixOK" class="small blue">完成</button></header>
+<p id="instructions"></p><div class="draw"><canvas id="work"></canvas></div>
+<div class="printtools" id="fixTools"><div class="row"><button id="remove" class="small blue">擦除</button><button id="restore" class="small">补回</button><button id="undo" class="small">撤销</button><button id="reset" class="small">重置</button></div>
+<label class="row">笔刷大小<input type="range" id="brush" min="3" max="60" value="19"></label></div>
+<button id="clearArrow" class="small" hidden>移除箭头</button>
+</section>
+<div id="shade" hidden>
+<form id="editor" class="scroll" hidden>
+<div class="row"><strong>编辑词卡</strong><button type="button" class="close" data-i="x" aria-label="关闭"></button></div>
+<div id="choices"></div>
+<div class="row"><label>英文单词<input id="eWord" required maxlength="36" autocomplete="off"></label><label>中文释义<input id="eZH" required maxlength="18"></label></div>
+<label>主题<input id="eCat" maxlength="14" required></label>
+<label>填空例句 · 用 ___ 留空<input id="eQ" required maxlength="85"></label>
+<label>整句翻译<input id="eTr" required maxlength="52"></label>
+<div class="row"><button type="button" class="small" id="regen">重新配例句</button><button id="point" type="button" data-i="arrow" class="small">标出位置</button></div>
+<button class="primary" type="submit">完成</button>
+</form>
+<div id="choose" hidden><div class="row"><strong>试试这两张</strong><button class="close" data-i="x" aria-label="关闭"></button></div><button id="example1">手柄摇杆 <b>thumbstick</b></button><button id="example2">马克杯 <b>mug</b></button>
+<button id="analyzeDemo" hidden>识别示例照片 <b>↗</b></button>
+<button id="info" hidden>查看设备和打印机状态</button>
+<p id="details" style="white-space:pre-line;line-height:1.7" hidden></p></div>
+<div id="busy" hidden><div class="spin"></div><strong id="progress">正在提取主体…</strong><p id="scope">照片只在这台设备上处理</p></div>
+</div>
+<div id="toast" role="status" hidden></div>
+</main>
+<aside><div class="row"><strong>热敏纸预览</strong><b id="sideWidth">58 mm</b></div><div id="sideRoll"></div><button class="primary" id="download" data-i="save">保存黑白样张</button></aside>
+</div>
+<script src="words.js"></script>
+<script src="ink.js"></script>
+<script src="app.js"></script></body></html>

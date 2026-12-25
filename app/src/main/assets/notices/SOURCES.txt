@@ -1,0 +1,35 @@
+Word Plus One / 单词 +1 0.3.0 (trial)
+The application incorporates the following components.
+
+U²-Net / U2NETP by Xuebin Qin et al.
+https://github.com/xuebinqin/U-2-Net
+ONNX conversion distributed with rembg
+https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx
+See U2Net-LICENSE.txt
+
+MobileNetV2-12 / ONNX Model Zoo (ImageNet 1K)
+https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet
+ImageNet-1K class order as in https://github.com/pytorch/hub/blob/master/imagenet_classes.txt
+Labels simplified and translated in tools/dictionary.py
+See MobileNet.md and Apache-2.0.txt
+
+Microsoft ONNX Runtime 1.20.0
+https://github.com/microsoft/onnxruntime
+See ONNXRuntime-MIT.txt and ONNXRuntime-ThirdPartyNotices.txt
+
+SUNMI printerlibrary 1.0.18
+https://central.sonatype.com/artifact/com.sunmi/printerlibrary/1.0.18
+See Apache-2.0.txt
+
+Nunito variable typeface
+https://github.com/google/fonts/tree/main/ofl/nunito
+See Nunito-OFL.txt
+
+The mug photograph is an AI-generated test input. Its mask was calculated with the same Vision.java code as the app. The controller demonstration is procedurally drawn from vector primitives.
+
+
+YOLOX-Tiny by Megvii BaseDetection, Apache 2.0
+https://github.com/Megvii-BaseDetection/YOLOX
+https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx
+See YOLOX-LICENSE.txt

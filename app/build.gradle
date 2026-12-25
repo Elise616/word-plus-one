@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'studio.shici'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'studio.shici'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '0.3.0'
+        ndk { abiFilters 'arm64-v8a','armeabi-v7a' }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.dev'
+            versionNameSuffix '-dev'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    androidResources { noCompress += 'onnx' }
+}
+dependencies {
+    implementation 'com.sunmi:printerlibrary:1.0.18'
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.20.0'
+}
+
+
+tasks.named('preBuild') { dependsOn ':verifyModelFiles' }

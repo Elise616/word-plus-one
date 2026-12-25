@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}
+
+// Optional desktop inference check. The desktop library never goes in the Android APK.
+configurations { desktopCheck }
+dependencies { desktopCheck 'com.microsoft.onnxruntime:onnxruntime:1.20.0' }
+def outDir = layout.buildDirectory.dir("model-check/classes")
+tasks.register('compileModelCheck', JavaCompile) {
+    source = files('tools/ModelCheck.java',
+        ['Finder','Matte','Vision','Adaptive'].collect { "app/src/main/java/studio/shici/${it}.java" })
+    classpath = configurations.desktopCheck
+    destinationDirectory.set(outDir)
+    options.encoding = 'UTF-8'
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}
+tasks.register('modelCheck', JavaExec) {
+    group = 'verification'
+    description = 'Run the four bundled models on the sample mug and write two transparent PNG files.'
+    dependsOn 'compileModelCheck'
+    mainClass.set('studio.shici.ModelCheck')
+    classpath = files(outDir) + configurations.desktopCheck
+    jvmArgs '-Djava.awt.headless=true'
+    workingDir = rootDir
+}
+
+// Leave IDE sync and the browser demo usable even before weights are available.
+tasks.register('verifyModelFiles') {
+    group = 'verification'
+    description = 'Stop before packaging an APK without its required model files.'
+    def modelDir = file('app/src/main/assets')
+    doLast {
+        def missing = ['yolox_tiny', 'u2net', 'u2netp', 'mobilenet'].findAll { key ->
+            def model = new File(modelDir, key + '.onnx')
+            !model.isFile() || model.length() < 1024
+        }
+        if (!missing.empty) {
+            throw new GradleException("Missing model files: " + missing +
+                ". Run python3 tools/fetch_models.py or see DEVELOPMENT.md for offline setup.")
+        }
+    }
+}
+tasks.named('modelCheck') { dependsOn 'verifyModelFiles' }
